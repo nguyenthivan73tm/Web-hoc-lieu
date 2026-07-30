@@ -1,0 +1,71 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  TEACHER
+  USER
+}
+
+enum DocumentStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model User {
+  id        String     @id @default(uuid())
+  email     String     @unique
+  password  String
+  name      String
+  role      Role       @default(USER)
+  createdAt DateTime   @default(now()) @map("created_at")
+  updatedAt DateTime   @updatedAt @map("updated_at")
+  documents Document[]
+  comments  Comment[]
+
+  @@map("users")
+}
+
+model Document {
+  id            String         @id @default(uuid())
+  title         String
+  description   String         @db.Text
+  fileUrl       String         @map("file_url")
+  fileType      String         @map("file_type") // pdf, docx, pptx, xlsx, zip, etc.
+  fileSize      Int            @map("file_size") // in bytes
+  grade         String         // Lớp 1, 2, 3... 12, Đại học, Khác
+  subject       String         // Toán, Vật lý, Hóa học, Ngữ văn, Tiếng Anh...
+  downloadsCount Int            @default(0) @map("downloads_count")
+  viewsCount    Int            @default(0) @map("views_count")
+  status        DocumentStatus @default(PENDING)
+  authorId      String         @map("author_id")
+  author        User           @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  comments      Comment[]
+  createdAt     DateTime       @default(now()) @map("created_at")
+  updatedAt     DateTime       @updatedAt @map("updated_at")
+
+  @@map("documents")
+}
+
+model Comment {
+  id         String   @id @default(uuid())
+  content    String   @db.Text
+  rating     Int      @default(5) // Đánh giá sao từ 1 đến 5
+  userId     String   @map("user_id")
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  documentId String   @map("document_id")
+  document   Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  @@map("comments")
+}

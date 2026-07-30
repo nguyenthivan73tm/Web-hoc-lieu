@@ -1,0 +1,50 @@
+// Danh mục Môn học & Khối lớp chuẩn theo quy định của Bộ Giáo dục & Đào tạo Việt Nam
+
+export const ALL_SUBJECTS = [
+  'Tất cả',
+  'Toán học',
+  'Tiếng Việt',
+  'Ngữ văn',
+  'Tiếng Anh',
+  'Tiếng Pháp',
+  'Tiếng Trung',
+  'Tiếng Nhật',
+  'Tiếng Hàn',
+  'Vật lý (Vật lí)',
+  'Hóa học',
+  'Sinh học',
+  'Khoa học tự nhiên (KHTN)',
+  'Lịch sử',
+  'Địa lý (Địa lí)',
+  'Lịch sử & Địa lý',
+  'Tự nhiên và Xã hội',
+  'Khoa học (Tiểu học)',
+  'Giáo dục công dân (GDCD)',
+  'Giáo dục Kinh tế và Pháp luật',
+  'Tin học',
+  'Công nghệ',
+  'Âm nhạc',
+  'Mỹ thuật',
+  'Giáo dục thể chất (Thể dục)',
+  'Giáo dục Quốc phòng và An ninh',
+  'Hoạt động trải nghiệm, hướng nghiệp',
+  'Nội dung giáo dục địa phương'
+]
+
+export const ALL_GRADES = [
+  'Tất cả',
+  'Lớp 1',
+  'Lớp 2',
+  'Lớp 3',
+  'Lớp 4',
+  'Lớp 5',
+  'Lớp 6',
+  'Lớp 7',
+  'Lớp 8',
+  'Lớp 9',
+  'Lớp 10',
+  'Lớp 11',
+  'Lớp 12',
+  'Đại học / Cao đẳng',
+  'Khác'
+]

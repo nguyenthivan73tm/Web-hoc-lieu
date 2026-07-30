@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-serif: 'Georgia', serif;
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+body {
+  @apply bg-brand-50/20 text-slate-800 antialiased font-sans selection:bg-brand-100 selection:text-brand-800;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  @apply font-serif font-bold text-slate-900 tracking-tight;
+}
+
+/* Hiệu ứng chuyển động kiểu lò xo (spring transition) mượt mà */
+.spring-transition {
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Hiệu ứng hover nhấc lên nhẹ và bóng mờ */
+.hover-lift {
+  @apply spring-transition hover:-translate-y-1 hover:shadow-lg hover:shadow-brand-500/10;
+}
